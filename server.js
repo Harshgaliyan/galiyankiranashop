@@ -95,12 +95,17 @@ const initialiseData = async () => {
     fs.mkdirSync(dataDir, { recursive: true });
     fs.mkdirSync(uploadDir, { recursive: true });
 
+    const bundledProductsFile = path.join(__dirname, 'data', 'products.json');
     if (!fs.existsSync(productsFile)) {
-        const bundledProductsFile = path.join(__dirname, 'data', 'products.json');
         if (path.resolve(productsFile) !== path.resolve(bundledProductsFile) && fs.existsSync(bundledProductsFile)) {
             fs.copyFileSync(bundledProductsFile, productsFile);
         } else {
             writeProducts([]);
+        }
+    } else if (path.resolve(productsFile) !== path.resolve(bundledProductsFile) && fs.existsSync(bundledProductsFile)) {
+        const existingProducts = JSON.parse(fs.readFileSync(productsFile, 'utf8'));
+        if (Array.isArray(existingProducts) && existingProducts.length === 0) {
+            fs.copyFileSync(bundledProductsFile, productsFile);
         }
     }
     if (!fs.existsSync(categoriesFile)) {

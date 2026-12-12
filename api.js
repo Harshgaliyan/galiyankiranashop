@@ -37,10 +37,19 @@
             }
 
             const contentType = response.headers.get('content-type') || '';
+            if (response.status === 405) {
+                const detail = apiOrigin === window.location.origin
+                    ? 'The API URL is not configured. This GitHub Pages website cannot process admin login or run the Node API. Deploy the API server separately, then set its HTTPS URL in api-config.js.'
+                    : `The API server at ${apiOrigin} rejected this request method. Check that the URL points to the deployed Node API service, not the website host.`;
+                throw new Error(detail);
+            }
             if (!contentType.toLowerCase().includes('application/json')) {
-                const detail = response.status === 404 || contentType.toLowerCase().includes('text/html')
-                    ? 'The website host returned an HTML page instead of the API. Deploy server.js as a Node service and set api-config.js to that service URL.'
-                    : `The API returned an unexpected response (${response.status}).`;
+                let detail;
+                if (response.status === 404 || contentType.toLowerCase().includes('text/html')) {
+                    detail = 'The website host returned an HTML page instead of the API. Deploy server.js as a Node service and set api-config.js to that service URL.';
+                } else {
+                    detail = `The API returned an unexpected response (${response.status}).`;
+                }
                 throw new Error(detail);
             }
 
