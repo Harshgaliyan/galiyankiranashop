@@ -1264,7 +1264,7 @@
                 <div class="cart-item">
                     <div class="cart-item-image">
                         ${item.image
-                            ? `<img src="${escapeHTML(item.image)}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:8px;">`
+                            ? `<img src="${escapeHTML(window.GaliyanApi.assetUrl(item.image))}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:8px;">`
                             : '<i class="fas fa-shopping-basket" aria-hidden="true"></i>'}
                     </div>
                     <div class="cart-item-info">
@@ -1372,7 +1372,7 @@
             document.getElementById('modalProductPrice').textContent = price;
             document.getElementById('modalProductMeta').textContent = meta + '. Contact us for availability and delivery details.';
             const productImage = document.getElementById('modalProductImage');
-            productImage.src = image;
+            productImage.src = window.GaliyanApi.assetUrl(image);
             productImage.alt = name;
             document.getElementById('productModal').classList.add('is-open');
             document.body.style.overflow = 'hidden';
@@ -1411,7 +1411,7 @@
                 grid.innerHTML = products.slice(0, 6).map(product => `
                     <article class="product-card" data-product-id="${Number(product.id)}" tabindex="0">
                         <div class="product-image">
-                            <img src="${escapeHTML(product.image || '')}" alt="${escapeHTML(product.name || product.title || 'Product')}" loading="lazy" decoding="async">
+                            <img src="${escapeHTML(window.GaliyanApi.assetUrl(product.image))}" alt="${escapeHTML(product.name || product.title || 'Product')}" loading="lazy" decoding="async">
                         </div>
                         <div class="product-info">
                             <div class="product-brand"><span class="brand-mark" aria-hidden="true">${escapeHTML((product.brand || 'G').slice(0, 2).toUpperCase())}</span>${escapeHTML(product.brand || 'GALIYAN')}</div>
@@ -1427,7 +1427,7 @@
                     product.name || product.title || 'Product',
                     `₹${Number(product.price)}`,
                     product.meta || product.category || '',
-                    product.image || ''
+                    window.GaliyanApi.assetUrl(product.image)
                 );
                 grid.querySelectorAll('[data-product-id]').forEach(card => {
                     card.addEventListener('click', () => {
@@ -1453,7 +1453,7 @@
                     button.addEventListener('click', event => {
                         event.stopPropagation();
                         const product = products.find(item => Number(item.id) === Number(button.dataset.homeAdd));
-                        if (product) addToCart(product.name || product.title, Number(product.price), product.meta || product.category, product.image || '', Number(product.id), Number(product.stock));
+                        if (product) addToCart(product.name || product.title, Number(product.price), product.meta || product.category, window.GaliyanApi.assetUrl(product.image), Number(product.id), Number(product.stock));
                     });
                 });
             } catch (error) {

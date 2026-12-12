@@ -373,7 +373,7 @@
             grid.innerHTML = filtered.map(product => `
                 <article class="product-card" data-product-id="${Number(product.id)}" style="cursor: pointer;" data-pack-image="${[11, 12, 13].includes(product.id)}">
                     <div class="product-image">
-                        <img src="${escapeHTML(product.image || productImages[product.id] || categoryImages[product.category] || 'img/biscuiticon.webp')}" alt="${escapeHTML(product.name)}" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='${escapeHTML(categoryImages[product.category] || 'img/biscuiticon.webp')}';">
+                        <img src="${escapeHTML(window.GaliyanApi.assetUrl(product.image || productImages[product.id] || categoryImages[product.category] || 'img/biscuiticon.webp'))}" alt="${escapeHTML(product.name)}" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='${escapeHTML(categoryImages[product.category] || 'img/biscuiticon.webp')}';">
                         <i class="${product.icon}" style="display: none;"></i>
                     </div>
                     <div class="product-body">
@@ -395,7 +395,7 @@
                 button.addEventListener('click', event => {
                     event.stopPropagation();
                     const product = products.find(item => Number(item.id) === Number(button.dataset.addProduct));
-                    if (product) addToCart(product.name, product.price, product.image || productImages[product.id] || categoryImages[product.category] || '', product.id, Number(product.stock));
+                    if (product) addToCart(product.name, product.price, window.GaliyanApi.assetUrl(product.image || productImages[product.id] || categoryImages[product.category] || ''), product.id, Number(product.stock));
                 });
             });
         }

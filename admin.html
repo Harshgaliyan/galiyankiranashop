@@ -350,7 +350,7 @@
       productTableBody.innerHTML = filtered.map((product) => {
         const category = state.categories.find((item) => item.id === product.category);
         const imageSrc = /^https?:\/\//i.test(product.image || '') || (product.image || '').startsWith('/uploads/')
-          ? product.image : '';
+          ? window.GaliyanApi.assetUrl(product.image) : '';
         return `<tr>
           <td><div class="product-cell">
             <img src="${escapeHTML(imageSrc)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'" />
@@ -469,7 +469,7 @@
         preview.classList.add('hidden');
         return;
       }
-      image.src = url;
+      image.src = window.GaliyanApi.assetUrl(url);
       preview.classList.remove('hidden');
       image.onerror = () => preview.classList.add('hidden');
       image.onload = () => preview.classList.remove('hidden');

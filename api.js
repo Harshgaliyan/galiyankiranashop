@@ -20,6 +20,12 @@
     const nativeFetch = window.fetch.bind(window);
 
     window.GaliyanApi = Object.freeze({
+        assetUrl(path) {
+            const value = String(path || '').trim();
+            return value.startsWith('/uploads/')
+                ? new URL(value, apiOrigin).href
+                : value;
+        },
         async fetch(input, options) {
             const requestUrl = new URL(input, window.location.href);
             if (requestUrl.origin === window.location.origin && requestUrl.pathname.startsWith('/api/')) {

@@ -91,7 +91,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <div class="cart-item">
                 <div class="product-image-small">
                     ${item.image
-                        ? `<img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.name)}" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><i class="fas fa-shopping-basket" style="display:none;"></i>`
+                        ? `<img src="${escapeHTML(window.GaliyanApi.assetUrl(item.image))}" alt="${escapeHTML(item.name)}" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><i class="fas fa-shopping-basket" style="display:none;"></i>`
                         : '<i class="fas fa-shopping-basket" aria-hidden="true"></i>'}
                 </div>
                 <div>
