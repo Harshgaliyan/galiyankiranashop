@@ -1334,13 +1334,7 @@
             }
 
             saveCart(cart);
-            updateCartCount();
-            renderCart();
-
-            updateDeliveryDetails();
-            if (!window.GaliyanDelivery.getDetails()) {
-                openDeliveryPopup();
-            }
+            window.location.href = 'cart.html';
         }
 
         function toggleCart() {
